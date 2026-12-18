@@ -42,7 +42,12 @@
         </div>
       </div>
       <div class="hero__img reveal">
-        <div class="ph"><img src="media/hero.jpg.jpeg" alt="Trabalho de cabelo" onerror="this.remove()" /></div>
+        <div class="hero__frame" data-tilt>
+          <div class="ph"><img src="media/hero.jpg.jpeg" alt="Trabalho de cabelo" onerror="this.remove()" /></div>
+          <span class="hero__chip hero__chip--a">✨ Mega Hair</span>
+          <span class="hero__chip hero__chip--b">🌟 Loiros naturais</span>
+          <span class="hero__chip hero__chip--c">+20 anos de experiência</span>
+        </div>
       </div>
     </div>
   </section>
@@ -91,7 +96,6 @@
         <article class="card reveal"><div class="card__icon">💛</div><h3>Manutenção</h3><p>Cuidados e ajustes para preservar a beleza, o caimento e a saúde dos cabelos.</p></article>
         <article class="card reveal"><div class="card__icon">💆‍♀️</div><h3>Tratamentos</h3><p>Hidratação, reconstrução e nutrição para cabelos saudáveis e brilhantes.</p></article>
       </div>
-      <p class="note">* Edite esta lista com os serviços reais e, se quiser, adicione valores.</p>
     </div>
   </section>
 
@@ -102,29 +106,36 @@
         <span class="tag">Galeria</span>
         <h2>Alguns dos meus trabalhos</h2>
       </div>
-      <div class="gallery">
-        <figure class="ph reveal"><img src="media/foto1.jpg.jpeg" alt="Trabalho de cabelo - foto 1" loading="lazy" onerror="this.remove()" /></figure>
-        <figure class="ph reveal"><img src="media/foto2.jpg.jpeg" alt="Trabalho de cabelo - foto 2" loading="lazy" onerror="this.remove()" /></figure>
-        <figure class="ph reveal"><img src="media/foto3.jpg.jpeg" alt="Trabalho de cabelo - foto 3" loading="lazy" onerror="this.remove()" /></figure>
-        <figure class="ph reveal"><img src="media/foto4.jpg.jpeg" alt="Trabalho de cabelo - foto 4" loading="lazy" onerror="this.remove()" /></figure>
-        <figure class="ph reveal"><img src="media/foto5.jpg.jpeg" alt="Trabalho de cabelo - foto 5" loading="lazy" onerror="this.remove()" /></figure>
-        <figure class="ph reveal"><img src="media/foto6.jpg.jpeg" alt="Trabalho de cabelo - foto 6" loading="lazy" onerror="this.remove()" /></figure>
-        <figure class="ph reveal"><img src="media/foto7.jpg.jpeg" alt="Trabalho de cabelo - foto 7" loading="lazy" onerror="this.remove()" /></figure>
-        <figure class="ph reveal"><img src="media/foto8.jpg.jpeg" alt="Trabalho de cabelo - foto 8" loading="lazy" onerror="this.remove()" /></figure>
-        <figure class="ph reveal"><img src="media/foto9.jpg.jpeg" alt="Trabalho de cabelo - foto 9" loading="lazy" onerror="this.remove()" /></figure>
-        <figure class="ph reveal"><img src="media/foto10.jpg.jpeg" alt="Trabalho de cabelo - foto 10" loading="lazy" onerror="this.remove()" /></figure>
-        <figure class="ph reveal"><img src="media/foto11.jpg.jpeg" alt="Trabalho de cabelo - foto 11" loading="lazy" onerror="this.remove()" /></figure>
-        <figure class="ph reveal"><img src="media/foto12.jpg.jpeg" alt="Trabalho de cabelo - foto 12" loading="lazy" onerror="this.remove()" /></figure>
-        <figure class="ph reveal"><img src="media/foto13.jpg.jpeg" alt="Trabalho de cabelo - foto 13" loading="lazy" onerror="this.remove()" /></figure>
-        <figure class="ph reveal"><img src="media/foto14.jpg.jpeg" alt="Trabalho de cabelo - foto 14" loading="lazy" onerror="this.remove()" /></figure>
-        <figure class="ph reveal"><img src="media/foto15.jpg.jpeg" alt="Trabalho de cabelo - foto 15" loading="lazy" onerror="this.remove()" /></figure>
-        <figure class="ph reveal"><img src="media/foto16.jpg.jpeg" alt="Trabalho de cabelo - foto 16" loading="lazy" onerror="this.remove()" /></figure>
-        <figure class="ph reveal"><img src="media/foto17.jpg.jpeg" alt="Trabalho de cabelo - foto 17" loading="lazy" onerror="this.remove()" /></figure>
-        <figure class="ph reveal"><img src="media/foto18.jpg.jpeg" alt="Trabalho de cabelo - foto 18" loading="lazy" onerror="this.remove()" /></figure>
-        <figure class="ph reveal"><img src="media/foto19.jpg.jpeg" alt="Trabalho de cabelo - foto 19" loading="lazy" onerror="this.remove()" /></figure>
-        <figure class="ph reveal"><img src="media/hero.jpg.jpeg" alt="Trabalho de cabelo em destaque" loading="lazy" onerror="this.remove()" /></figure>
-        <figure class="ph reveal"><img src="media/perfil.jpg.jpeg" alt="Foto de perfil da cabeleireira" loading="lazy" onerror="this.remove()" /></figure>
+      <div class="carousel reveal" id="carrossel" role="region" aria-roledescription="carrossel" aria-label="Fotos dos trabalhos">
+        <div class="carousel__stage" id="carouselStage" tabindex="0" aria-label="Use as setas do teclado ou arraste para navegar pelas fotos">
+          <figure class="carousel__slide"><img src="media/foto1.jpg.jpeg" alt="Trabalho de cabelo - foto 1" loading="lazy" onerror="this.remove()" /></figure>
+          <figure class="carousel__slide"><img src="media/foto2.jpg.jpeg" alt="Trabalho de cabelo - foto 2" loading="lazy" onerror="this.remove()" /></figure>
+          <figure class="carousel__slide"><img src="media/foto3.jpg.jpeg" alt="Trabalho de cabelo - foto 3" loading="lazy" onerror="this.remove()" /></figure>
+          <figure class="carousel__slide"><img src="media/foto4.jpg.jpeg" alt="Trabalho de cabelo - foto 4" loading="lazy" onerror="this.remove()" /></figure>
+          <figure class="carousel__slide"><img src="media/foto5.jpg.jpeg" alt="Trabalho de cabelo - foto 5" loading="lazy" onerror="this.remove()" /></figure>
+          <figure class="carousel__slide"><img src="media/foto6.jpg.jpeg" alt="Trabalho de cabelo - foto 6" loading="lazy" onerror="this.remove()" /></figure>
+          <figure class="carousel__slide"><img src="media/foto7.jpg.jpeg" alt="Trabalho de cabelo - foto 7" loading="lazy" onerror="this.remove()" /></figure>
+          <figure class="carousel__slide"><img src="media/foto8.jpg.jpeg" alt="Trabalho de cabelo - foto 8" loading="lazy" onerror="this.remove()" /></figure>
+          <figure class="carousel__slide"><img src="media/foto9.jpg.jpeg" alt="Trabalho de cabelo - foto 9" loading="lazy" onerror="this.remove()" /></figure>
+          <figure class="carousel__slide"><img src="media/foto10.jpg.jpeg" alt="Trabalho de cabelo - foto 10" loading="lazy" onerror="this.remove()" /></figure>
+          <figure class="carousel__slide"><img src="media/foto11.jpg.jpeg" alt="Trabalho de cabelo - foto 11" loading="lazy" onerror="this.remove()" /></figure>
+          <figure class="carousel__slide"><img src="media/foto12.jpg.jpeg" alt="Trabalho de cabelo - foto 12" loading="lazy" onerror="this.remove()" /></figure>
+          <figure class="carousel__slide"><img src="media/foto13.jpg.jpeg" alt="Trabalho de cabelo - foto 13" loading="lazy" onerror="this.remove()" /></figure>
+          <figure class="carousel__slide"><img src="media/foto14.jpg.jpeg" alt="Trabalho de cabelo - foto 14" loading="lazy" onerror="this.remove()" /></figure>
+          <figure class="carousel__slide"><img src="media/foto15.jpg.jpeg" alt="Trabalho de cabelo - foto 15" loading="lazy" onerror="this.remove()" /></figure>
+          <figure class="carousel__slide"><img src="media/foto16.jpg.jpeg" alt="Trabalho de cabelo - foto 16" loading="lazy" onerror="this.remove()" /></figure>
+          <figure class="carousel__slide"><img src="media/foto17.jpg.jpeg" alt="Trabalho de cabelo - foto 17" loading="lazy" onerror="this.remove()" /></figure>
+          <figure class="carousel__slide"><img src="media/foto18.jpg.jpeg" alt="Trabalho de cabelo - foto 18" loading="lazy" onerror="this.remove()" /></figure>
+          <figure class="carousel__slide"><img src="media/foto19.jpg.jpeg" alt="Trabalho de cabelo - foto 19" loading="lazy" onerror="this.remove()" /></figure>
+          <figure class="carousel__slide"><img src="media/hero.jpg.jpeg" alt="Trabalho de cabelo em destaque" loading="lazy" onerror="this.remove()" /></figure>
+          <figure class="carousel__slide"><img src="media/perfil.jpg.jpeg" alt="Foto de perfil da cabeleireira" loading="lazy" onerror="this.remove()" /></figure>
+        </div>
+        <button class="carousel__btn carousel__btn--prev" id="carouselPrev" aria-label="Foto anterior">‹</button>
+        <button class="carousel__btn carousel__btn--next" id="carouselNext" aria-label="Próxima foto">›</button>
+        <div class="carousel__dots" id="carouselDots" role="tablist" aria-label="Escolher foto"></div>
+        <p class="carousel__counter" id="carouselCounter" aria-live="polite"></p>
       </div>
+      <p class="note">Arraste, use as setas ou toque nos pontinhos para ver mais trabalhos 💛</p>
     </div>
   </section>
 
@@ -151,7 +162,7 @@
       <a href="#" class="btn btn--white" data-wa>Chamar no WhatsApp</a>
       <ul class="info">
         <li>🕒 Seg a Sáb: 9h às 19h</li>
-        <li>📸 <a href="#" data-insta target="_blank" rel="noopener">@seuinstagram</a></li>
+        <li>📸 <a href="#" data-insta target="_blank" rel="noopener">@fabidimas.hair</a></li>
       </ul>
     </div>
   </section>
