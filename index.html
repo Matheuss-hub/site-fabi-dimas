@@ -146,11 +146,27 @@
         <span class="tag">Vídeos</span>
         <h2>Veja o antes e depois</h2>
       </div>
-      <div class="videos">
-        <div class="video reveal"><video controls playsinline preload="metadata"><source src="media/video1.mp4.mp4#t=0.1" type="video/mp4" /></video></div>
-        <div class="video reveal"><video controls playsinline preload="metadata"><source src="media/video2.mp4.mp4#t=0.1" type="video/mp4" /></video></div>
-        <div class="video reveal"><video controls playsinline preload="metadata"><source src="media/video4.mp4.mp4#t=0.1" type="video/mp4" /></video></div>
+      <div class="carousel carousel--videos reveal" id="carrosselVideos">
+        <div class="carousel__stage carousel__stage--videos" id="videoStage" tabindex="0" role="region" aria-roledescription="carrossel" aria-label="Vídeos de antes e depois">
+          <figure class="carousel__slide carousel__slide--video">
+            <video playsinline preload="metadata" aria-label="Vídeo 1 de antes e depois"><source src="media/video1.mp4.mp4#t=0.1" type="video/mp4" /></video>
+            <button class="video-play" type="button" aria-label="Reproduzir vídeo 1 de antes e depois"><span aria-hidden="true">▶</span></button>
+          </figure>
+          <figure class="carousel__slide carousel__slide--video">
+            <video playsinline preload="metadata" aria-label="Vídeo 2 de antes e depois"><source src="media/video2.mp4.mp4#t=0.1" type="video/mp4" /></video>
+            <button class="video-play" type="button" aria-label="Reproduzir vídeo 2 de antes e depois"><span aria-hidden="true">▶</span></button>
+          </figure>
+          <figure class="carousel__slide carousel__slide--video">
+            <video playsinline preload="metadata" aria-label="Vídeo 3 de antes e depois"><source src="media/video4.mp4.mp4#t=0.1" type="video/mp4" /></video>
+            <button class="video-play" type="button" aria-label="Reproduzir vídeo 3 de antes e depois"><span aria-hidden="true">▶</span></button>
+          </figure>
+        </div>
+        <button class="carousel__btn carousel__btn--prev" id="videoPrev" aria-label="Vídeo anterior">‹</button>
+        <button class="carousel__btn carousel__btn--next" id="videoNext" aria-label="Próximo vídeo">›</button>
+        <div class="carousel__dots" id="videoDots" role="tablist" aria-label="Escolher vídeo"></div>
+        <p class="carousel__counter" id="videoCounter" aria-live="polite"></p>
       </div>
+      <p class="note">Toque no ▶ para assistir e arraste ou use as setas para ver os outros vídeos 💛</p>
     </div>
   </section>
 

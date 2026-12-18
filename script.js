@@ -117,7 +117,6 @@ document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
   stage.addEventListener("pointerdown", (e) => {
     startX = e.clientX;
     pause();
-    try { stage.setPointerCapture(e.pointerId); } catch (_) {}
   });
   stage.addEventListener("pointerup", (e) => {
     if (startX === null) return;
@@ -127,6 +126,7 @@ document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
     restart();
   });
   stage.addEventListener("pointercancel", () => { startX = null; restart(); });
+  stage.addEventListener("pointerleave", () => { startX = null; });
 
   // Automático, com pausa no hover/foco/aba oculta
   function play() {
@@ -147,6 +147,124 @@ document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
     (entries) => entries.forEach((e) => (e.isIntersecting ? play() : pause())),
     { threshold: 0.25 }
   ).observe(carousel);
+
+  render();
+})();
+
+// ============ Carrossel 3D de vídeos ============
+(function () {
+  const stage = document.getElementById("videoStage");
+  if (!stage) return;
+  const slides = [...stage.querySelectorAll(".carousel__slide--video")];
+  const dotsBox = document.getElementById("videoDots");
+  const counter = document.getElementById("videoCounter");
+  let index = 0;
+
+  const dots = slides.map((_, i) => {
+    const d = document.createElement("button");
+    d.className = "carousel__dot";
+    d.type = "button";
+    d.setAttribute("aria-label", `Ir para o vídeo ${i + 1} de ${slides.length}`);
+    d.addEventListener("click", () => go(i));
+    dotsBox.appendChild(d);
+    return d;
+  });
+
+  function pauseAll(except) {
+    slides.forEach((slide, i) => {
+      if (i === except) return;
+      const v = slide.querySelector("video");
+      if (v && !v.paused) v.pause();
+    });
+  }
+
+  function render() {
+    slides.forEach((slide, i) => {
+      let offset = i - index;
+      if (offset > slides.length / 2) offset -= slides.length;
+      if (offset < -slides.length / 2) offset += slides.length;
+      const abs = Math.abs(offset);
+      const x = offset * 72;
+      const z = -abs * 210;
+      const rot = offset === 0 ? 0 : (offset < 0 ? 40 : -40);
+      const scale = abs === 0 ? 1 : Math.max(0.74, 1 - abs * 0.14);
+      slide.style.transform =
+        `translate(-50%,-50%) translateX(${x}%) translateZ(${z}px) rotateY(${rot}deg) scale(${scale})`;
+      slide.style.zIndex = String(20 - abs);
+      slide.style.opacity = abs > 1 ? "0" : String(1 - abs * 0.3);
+      slide.style.filter = abs === 0 ? "none" : `brightness(${1 - abs * 0.16}) saturate(.92)`;
+      slide.style.pointerEvents = abs > 1 ? "none" : "auto";
+      slide.classList.toggle("is-active", abs === 0);
+      slide.setAttribute("aria-hidden", abs === 0 ? "false" : "true");
+      const playBtn = slide.querySelector(".video-play");
+      if (playBtn) playBtn.tabIndex = abs === 0 ? 0 : -1;
+    });
+    dots.forEach((d, i) => {
+      d.classList.toggle("is-active", i === index);
+      if (i === index) d.setAttribute("aria-current", "true");
+      else d.removeAttribute("aria-current");
+    });
+    counter.textContent = `Vídeo ${index + 1} de ${slides.length}`;
+  }
+
+  function go(i) {
+    const nextIndex = (i + slides.length) % slides.length;
+    if (nextIndex !== index) pauseAll(-1);
+    index = nextIndex;
+    render();
+  }
+  const next = () => go(index + 1);
+  const prev = () => go(index - 1);
+
+  document.getElementById("videoNext").addEventListener("click", next);
+  document.getElementById("videoPrev").addEventListener("click", prev);
+  stage.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowRight") next();
+    if (e.key === "ArrowLeft") prev();
+  });
+
+  // Play ao clicar (só o vídeo central toca; controles nativos ao reproduzir)
+  let lastSwipe = 0;
+  slides.forEach((slide, i) => {
+    const video = slide.querySelector("video");
+    const playBtn = slide.querySelector(".video-play");
+    playBtn.addEventListener("click", () => {
+      if (Date.now() - lastSwipe < 350) return;
+      if (i !== index) { go(i); return; }
+      pauseAll(i);
+      video.controls = true;
+      video.play().catch(() => {});
+    });
+    video.addEventListener("play", () => { slide.classList.add("is-playing"); pauseAll(i); });
+    video.addEventListener("pause", () => slide.classList.remove("is-playing"));
+    video.addEventListener("ended", () => { slide.classList.remove("is-playing"); video.controls = false; });
+    slide.addEventListener("click", (e) => {
+      if (Date.now() - lastSwipe < 350) return;
+      if (i !== index && !e.target.closest(".video-play")) go(i);
+    });
+  });
+
+  // Swipe / arrastar (sem interferir nos controles do vídeo em reprodução)
+  let startX = null;
+  stage.addEventListener("pointerdown", (e) => {
+    if (e.target.closest("video")) { startX = null; return; }
+    startX = e.clientX;
+  });
+  stage.addEventListener("pointerup", (e) => {
+    if (startX === null) return;
+    const dx = e.clientX - startX;
+    if (Math.abs(dx) > 42) { (dx < 0 ? next : prev)(); lastSwipe = Date.now(); }
+    startX = null;
+  });
+  stage.addEventListener("pointercancel", () => { startX = null; });
+  stage.addEventListener("pointerleave", () => { startX = null; });
+
+  // Pausa se a seção sair da tela ou a aba ficar oculta
+  new IntersectionObserver(
+    (entries) => entries.forEach((e) => { if (!e.isIntersecting) pauseAll(-1); }),
+    { threshold: 0.2 }
+  ).observe(document.getElementById("carrosselVideos"));
+  document.addEventListener("visibilitychange", () => { if (document.hidden) pauseAll(-1); });
 
   render();
 })();
